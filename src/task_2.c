@@ -6,6 +6,7 @@ int main() {
     int i = 1;
 
     printf("Введіть 5 елементів масиву:\n");
+    fflush(stdout);
     while (i < 6) {
         scanf("%d", px + i);
         i++;
