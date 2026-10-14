@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
     int arr[7] = {-2000};
@@ -32,6 +31,5 @@ int main() {
     }
 
     printf("Номер максимального від'ємного елемента: arr[%d]=%d\n", max_idx, max);
-    system("pause");
     return 0;
 }

@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
     int arr[8] = {-100};
@@ -30,6 +29,5 @@ int main() {
     }
 
     printf("max=%d\n", max);
-    system("pause");
     return 0;
 }

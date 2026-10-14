@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
     int arr[8] = {500};
@@ -30,6 +29,5 @@ int main() {
     }
 
     printf("min=%d\n", min);
-    system("pause");
     return 0;
 }

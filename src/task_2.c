@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
     int arr[6] = {1000};
@@ -32,6 +31,5 @@ int main() {
     }
 
     printf("Номер мінімального додатного елемента: arr[%d]=%d\n", min_idx, min);
-    system("pause");
     return 0;
 }
