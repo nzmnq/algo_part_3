@@ -1,63 +1,114 @@
-use std::f64::consts::PI;
-use std::io::{self, Write};
+const N: usize = 39;
 
-/// еталонна функція
-fn y(x: f64) -> f64 {
-    (PI * x) / 4.0
+fn print_array(arr: &[f64; N]) {
+    println!("Масив ({} елементів):", N);
+    for (i, &val) in arr.iter().enumerate() {
+        print!("[{:2}] {:>6.2}  ", i, val);
+        if (i + 1) % 5 == 0 || i + 1 == N {
+            println!();
+        }
+    }
 }
 
-/// обчислення k-го члена ряду
-fn term(x: f64, k: i32) -> f64 {
-    let m = (2 * k + 1) as f64;
-    let denom = m * m;
-    let mut ak = (m * x).sin() / denom;
-    if k % 2 != 0 {
-        ak = -ak;
+fn find_min_negative(arr: &[f64; N]) -> Option<(usize, f64)> {
+    let mut min_val: Option<f64> = None;
+    let mut min_idx: Option<usize> = None;
+
+    for (i, &val) in arr.iter().enumerate() {
+        if val < 0.0 {
+            match min_val {
+                None => {
+                    min_val = Some(val);
+                    min_idx = Some(i);
+                }
+                Some(current_min) => {
+                    if val < current_min {
+                        min_val = Some(val);
+                        min_idx = Some(i);
+                    }
+                }
+            }
+        }
     }
-    ak
+
+    match (min_idx, min_val) {
+        (Some(idx), Some(val)) => Some((idx, val)),
+        _ => None,
+    }
 }
 
-fn sum1(x: f64, n: i32) -> f64 {
-    let mut z: f64 = 0.0;
-    for k in 0..=n {
-        z += term(x, k);
+fn find_max_positive(arr: &[f64; N]) -> Option<(usize, f64)> {
+    let mut max_val: Option<f64> = None;
+    let mut max_idx: Option<usize> = None;
+
+    for (i, &val) in arr.iter().enumerate() {
+        if val > 0.0 {
+            match max_val {
+                None => {
+                    max_val = Some(val);
+                    max_idx = Some(i);
+                }
+                Some(current_max) => {
+                    if val > current_max {
+                        max_val = Some(val);
+                        max_idx = Some(i);
+                    }
+                }
+            }
+        }
     }
-    z
+
+    match (max_idx, max_val) {
+        (Some(idx), Some(val)) => Some((idx, val)),
+        _ => None,
+    }
 }
 
-/// ітераційне обчислення суми ряду із заданою точністю eps (|ak| > eps)
-fn sum2(x: f64, eps: f64) -> f64 {
-    let mut z: f64 = 0.0;
-    let mut ak: f64 = 1.0;
-    let mut k: i32 = 0;
-    while ak.abs() > eps {
-        ak = term(x, k);
-        z += ak;
-        k += 1;
+fn sum_fourth_powers_between(arr: &[f64; N], idx1: usize, idx2: usize) -> f64 {
+    let start = idx1.min(idx2) + 1;
+    let end = idx1.max(idx2);
+
+    if start >= end {
+        println!("Між заданими елементами немає інших елементів.");
+        return 0.0;
     }
-    z
+
+    let mut sum: f64 = 0.0;
+    for i in start..end {
+        sum += arr[i].powi(4);
+    }
+    sum
 }
 
 fn main() {
-    let delta: f64 = 0.0001;
-    let x1: f64 = 0.0;
-    let x2: f64 = PI / 2.0;
-    let step: f64 = (x2 - x1) / (10.0 - 1.0);
-    let n = 10;
-    println!();
-    println!("{:>10}{:>12}{:>12}{:>12}", "x", "Sn", "Se", "y");
-    println!("----------------------------------------------");
+    let arr: [f64; N] = [
+         5.2,  -3.1,   8.4, -12.0,   0.5,
+        -7.8,  14.2,  -1.9, -24.5,   2.0,
+        -1.5,   3.0,  -2.0,   1.0,  -0.5,
+         2.5,  -3.0,   1.2,  -2.2,   3.1,
+        -1.8,   2.4,  35.8,  -8.4,  11.2,
+       -15.3,   6.7,  -4.2,  19.5, -18.7,
+         7.3, -10.6,  12.8,  -2.4,   9.1,
+        -6.5,  16.0,  -5.5,   4.8,
+    ];
 
-    for j in 1..=10 {
-        let x = x1 + (j - 1) as f64 * step;
+    print_array(&arr);
 
-        let sn = sum1(x, n);
-        let se = sum2(x, delta);
-        let y_val = y(x);
+    let min_neg = find_min_negative(&arr);
+    let max_pos = find_max_positive(&arr);
 
-        println!(
-            "{:>10.5}{:>12.5}{:>12.5}{:>12.5}",
-            x, sn, se, y_val
-        );
+    match (min_neg, max_pos) {
+        (Some((neg_idx, neg_val)), Some((pos_idx, pos_val))) => {
+            println!("Найменший від'ємний елемент: arr[{}] = {:.2}", neg_idx, neg_val);
+            println!("Найбільший додатний елемент: arr[{}] = {:.2}", pos_idx, pos_val);
+            let sum = sum_fourth_powers_between(&arr, neg_idx, pos_idx);
+            println!("Сума четвертих степенів елементів між ними: {:.4}", sum);
+        }
+        (None, _) => {
+            println!("Помилка: у масиві відсутні від'ємні елементи.");
+        }
+        (_, None) => {
+            println!("Помилка: у масиві відсутні додатні елементи.");
+        }
     }
 }
