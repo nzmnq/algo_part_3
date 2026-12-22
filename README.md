@@ -1,50 +1,51 @@
-# Algorithms and Data Structures — Laboratory Works
+# Algorithms and data structures: laboratory works
 
-Repository for C programming laboratory assignments (Part 1: "C Programming Language").
+Laboratory works for part 3 of the course, written in C, C++ and Rust. Each one is in its own folder with its own README, which has the task, the variant and an explanation of the solution.
 
-**Variant Assigned:** **3** (corresponds to **Program 2, 3** in each laboratory)
+## Labs
 
----
+| Folder | Topic | Language |
+| --- | --- | --- |
+| [lab1](lab1) | Variables, arithmetic, comparison and the ternary operator | C |
+| [lab2](lab2) | One-dimensional arrays and pointers | C |
+| [lab3](lab3) | Arrays of string pointers, counting letters | C |
+| [lab5](lab5) | Two-dimensional arrays and functions: cyclic shift of a matrix row | C++ |
+| [lab6](lab6) | Strings: counting words | C++ |
+| [lab7](lab7) | Functions and iteration: Fourier series | Rust |
+| [lab8](lab8) | One-dimensional arrays: sum of fourth powers between the smallest negative and the largest positive element | Rust |
+| [lab9](lab9) | Nested loops: operations on matrices and vectors | Rust |
 
-## Branch Structure
+There is no `lab4` folder because its C++ code was never committed. Lab 7 is a Rust version of the same task.
 
-Each laboratory assignment is organized in its own dedicated Git branch:
+Labs 5 and 6 also contain the report as a `.docx` file.
 
-| Branch | Syllabus Source | Lab Title | Assigned Task |
-| :--- | :--- | :--- | :--- |
-| **`main`** | — | Base branch | General overview and repository configuration |
-| [`lab1`](https://github.com/) | Lab №1 | Basic Variable Types & Elementary I/O | **Program 1_2**: Simple arithmetic, relational, and ternary expressions ($a_1=6, a_2=20, a_2 /= 5, b_1 = 5 \cdot a_1 + a_2^2, \dots$). |
-| [`lab2`](https://github.com/) | Lab №4 | Arrays and Pointers | **Program 4_3**: 1D array of size 7 ($arr[0] = -2000$); find index of maximum negative element using pointer dereferencing `*(px + i)`. |
-| [`lab3`](https://github.com/) | Lab №5 | Two-Dimensional and Dynamic Arrays | **Program 5_3**: Array of 3 string pointers (University, Faculty, Specialty); count occurrences of letter `'e'` in the 3rd string. |
+## Running a lab
 
----
+Go to the folder of the lab first, for example `cd lab1`.
 
-## Navigating Branches
-
-Switch to any laboratory branch to view its complete guide and start coding:
-
-```bash
-# Switch to Laboratory 1 (Lab 1 from syllabus)
-git checkout lab1
-
-# Switch to Laboratory 2 (Lab 4 from syllabus)
-git checkout lab2
-
-# Switch to Laboratory 3 (Lab 5 from syllabus)
-git checkout lab3
-```
-
-Each branch contains:
-- Detailed `README.md` (in English) with theoretical objectives, formulas, test examples, and control questions.
-- A starter source file `src/main.c` prepared for the implementation.
-
----
-
-## Compilation & Run
-
-Compile using any standard C compiler (GCC, Clang, MSVC):
+Labs 1 to 3 have five programs each, `src/task_1.c` to `src/task_5.c`:
 
 ```bash
-gcc -std=c11 -Wall -Wextra src/main.c -o lab_task
-./lab_task
+gcc -std=c11 -Wall -Wextra src/task_3.c -o main
+./main
 ```
+
+Labs 5 and 6:
+
+```bash
+clang++ -Wall -Wextra src/main.cpp -o main
+./main
+```
+
+Labs 7 to 9:
+
+```bash
+rustc src/main.rs -o main
+./main
+```
+
+`cargo run` works only in lab 7, because labs 8 and 9 have no `Cargo.toml`.
+
+## History
+
+Each lab was developed in its own branch and then imported here with its commits, so `git log` still shows the original history.

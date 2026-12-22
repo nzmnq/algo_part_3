@@ -37,3 +37,11 @@ build/
 Thumbs.db
 [Dd]esktop.ini
 .DS_Store
+
+# Compiled labs
+main
+task[0-9]
+
+# Cargo
+target/
+Cargo.lock
